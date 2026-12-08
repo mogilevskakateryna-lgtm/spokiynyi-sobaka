@@ -338,12 +338,12 @@ footer{padding-bottom:96px!important}
   <details class="sched" id="sched">
     <summary>
       <span class="s-ic">📅</span>
-      <span class="s-t"><b>Розклад та записи онлайн-занять</b><span>Вступ 16.11 + 6 занять щовівторка о&nbsp;19:00 · до&nbsp;29.12</span></span>
+      <span class="s-t"><b>Розклад та записи онлайн-занять</b><span>Вступ 16.11 + 6 занять о&nbsp;19:00: 24.11, 1.12, 8.12, 22.12, 5.01, 19.01</span></span>
       <span class="s-chev" aria-hidden="true"></span>
     </summary>
     <div class="s-body">
       <div class="s-actions">
-        <a class="chip chip-rose" data-cal href="#" target="_blank" rel="noopener">📅 Додати 6 занять у&nbsp;Google Календар</a>
+        <a class="chip chip-rose" data-cal href="#" target="_blank" rel="noopener">📅 Додати 3 наступні заняття (22.12, 5.01, 19.01) у&nbsp;Google Календар</a>
       </div>
       <ol class="rows" id="meet-list"></ol>
       <p class="s-note">Час за&nbsp;Києвом. При зміні ситуації в&nbsp;Україні або&nbsp;динаміки групи можливі зміни в&nbsp;розкладі, але&nbsp;попередньо працюємо за&nbsp;цим.</p>
@@ -442,9 +442,9 @@ footer{padding-bottom:96px!important}
     {date:'2026-11-24', time:'19:00', title:'Контакт, прогулянка і харчова мотивація', form:'https://docs.google.com/forms/d/e/1FAIpQLSfCcpNhTKhMnfTl7tieX0HUHB2s37qCA57nU0ZjFFqjcLuSgQ/viewform', rec:'https://youtu.be/pApkfpVAQNs'},
     {date:'2026-12-01', time:'19:00', title:'Собака і кіт, охорона дивана, мʼячі та реакції на подразники', form:'https://docs.google.com/forms/d/e/1FAIpQLSfRKAeFS2eKNRtEF9Dnloj-EJ3IO_41730yceRHcUcBUiKM1g/viewform', rec:'https://youtu.be/cLx-QtivMYc'},
     {date:'2026-12-08', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSdu9Xu3HJLwYeeLkDtnW4SjdDhAJWun9dcK6BDacEdCSsmhdw/viewform', rec:''},
-    {date:'2026-12-15', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSdgUdU6qoqttgOb2qqTnZlfJo_NhMDVsBxDhlqqdT2YBIwKog/viewform', rec:''},
-    {date:'2026-12-22', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSe0CDjXK0F7QUclOvYxeED0F8SFydQS5wrSZ1twAF0gArfyjg/viewform', rec:''},
-    {date:'2026-12-29', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSd97Rziy0A4eGp8_U8ftKYqKBvRwZUv6L0RGNYD6DEiY1QY-w/viewform', rec:''}
+    {date:'2026-12-22', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSdgUdU6qoqttgOb2qqTnZlfJo_NhMDVsBxDhlqqdT2YBIwKog/viewform', rec:''},
+    {date:'2027-01-05', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSe0CDjXK0F7QUclOvYxeED0F8SFydQS5wrSZ1twAF0gArfyjg/viewform', rec:''},
+    {date:'2027-01-19', time:'19:00', title:'Онлайн заняття з Наталкою', form:'https://docs.google.com/forms/d/e/1FAIpQLSd97Rziy0A4eGp8_U8ftKYqKBvRwZUv6L0RGNYD6DEiY1QY-w/viewform', rec:''}
   ];
   /* Уроки модуля 1, що відкриті зараз. videos — посилання на відео, pdf — конспект */
   var LESSONS = [
@@ -531,12 +531,13 @@ footer{padding-bottom:96px!important}
   function gstamp(date,time,addMin){var p=date.split('-'),t=time.split(':');
     var d=new Date(Date.UTC(+p[0],p[1]-1,+p[2],+t[0],+t[1]+(addMin||0)));
     return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00';}
-  var tues=MEETINGS.filter(function(m){return !m.intro}), f=tues[0];
+  /* календар: 3 наступні заняття раз на 2 тижні — 22.12, 05.01, 19.01 */
+  var tues=MEETINGS.filter(function(m){return !m.intro && m.date>='2026-12-22'}), f=tues[0];
   var CAL_LINK='https://calendar.google.com/calendar/render?action=TEMPLATE'+
     '&text='+encodeURIComponent(CAL_TITLE)+
     '&dates='+gstamp(f.date,f.time)+'/'+gstamp(f.date,f.time,DURATION_MIN)+
     '&ctz=Europe/Kyiv'+
-    '&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT='+tues.length)+
+    '&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;INTERVAL=2;COUNT='+tues.length)+
     '&details='+encodeURIComponent(CAL_TITLE+'\n\nПідключитися в Zoom: '+ZOOM)+
     '&location='+encodeURIComponent(ZOOM);
   document.querySelectorAll('[data-cal]').forEach(function(a){a.href=CAL_LINK});
